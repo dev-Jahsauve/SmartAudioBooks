@@ -1,8 +1,6 @@
-# Audit de plateforme — SmartAudioBook sur Freebuff
+# Audit de plateforme — SmartAudioBook (cible de déploiement : Vercel)
 
-> Conformément au cahier des charges, analyse des capacités réelles de la plateforme cible **avant** de figer l'architecture.
->
-> ⚠️ Note de transparence : ce projet a été développé dans un environnement de build externe (sandbox de développement), pas à l'intérieur de Freebuff lui-même. L'audit ci-dessous s'appuie sur les capacités connues et documentées de Freebuff (hébergement d'apps web Next.js/React avec variables d'environnement) ; chaque point a été conçu pour rester vrai sur **Vercel**, la cible de déploiement déclarée. À re-vérifier après un premier déploiement si vous déployez également depuis Freebuff.
+> Analyse des capacités de l'environnement cible ayant guidé les choix techniques de la v0.1.
 
 Légende : ✅ Natif · 🔧 Réalisable avec code personnalisé · 🌐 Dépend d'un service externe · ⚠️ Limité
 
@@ -10,7 +8,7 @@ Légende : ✅ Natif · 🔧 Réalisable avec code personnalisé · 🌐 Dépend
 
 | Capacité | Verdict | Détail / implémentation retenue |
 |---|---|---|
-| Frontend | ✅ | Next.js 14 App Router + React 18 + Tailwind 3 — framework standard supporté nativement |
+| Frontend | ✅ | Next.js 14 App Router + React 18 + Tailwind 3 — framework standard supporté nativement par Vercel et tout hébergeur Node.js |
 | Backend | 🔧 | Routes API Next.js (`src/app/api/**`) en runtime Node.js — aucun serveur séparé requis |
 | Base de données | ⚠️ → 🌐 | Aucune BDD native. Couche `Store` isolée : persistance fichier en local, mémoire en serverless. Adaptateur Postgres (Vercel Postgres / Neon / Supabase) prévu via interface unique |
 | Authentification | 🔧 | Implémentée sans dépendance lourde : JWT HS256 (`jose`) en cookie httpOnly + bcrypt — pas d'OAuth externe requis |

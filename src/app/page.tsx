@@ -99,7 +99,7 @@ export default function LandingPage() {
       <footer className="border-t border-line/60 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-muted sm:flex-row">
           <Logo compact />
-          <p>© {new Date().getFullYear()} SmartAudioBook — Plateforme Freebuff</p>
+          <p>© {new Date().getFullYear()} SmartAudioBook — Écosystème SmartEbooks</p>
         </div>
       </footer>
     </div>
