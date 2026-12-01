@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-canvas: 246 247 245;
+  --c-surface: 255 255 255;
+  --c-raised: 252 252 251;
+  --c-line: 229 231 228;
+  --c-ink: 22 26 30;
+  --c-muted: 101 111 121;
+  --c-accent: 41 122 116;
+  --c-accent-ink: 255 255 255;
+  --c-accent-soft: 41 122 116;
+  --c-gold: 175 141 88;
+  --c-danger: 190 63 63;
+}
+
+.dark {
+  --c-canvas: 12 14 18;
+  --c-surface: 19 22 28;
+  --c-raised: 25 29 36;
+  --c-line: 40 45 54;
+  --c-ink: 230 233 237;
+  --c-muted: 141 151 163;
+  --c-accent: 62 184 171;
+  --c-accent-ink: 8 22 21;
+  --c-accent-soft: 62 184 171;
+  --c-gold: 205 170 110;
+  --c-danger: 224 92 92;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+::selection {
+  background: rgb(var(--c-accent) / 0.25);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--c-line));
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: rgb(var(--c-accent));
+  cursor: pointer;
+  border: 2px solid rgb(var(--c-surface));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: rgb(var(--c-accent));
+  cursor: pointer;
+  border: 2px solid rgb(var(--c-surface));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-ink hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:text-ink hover:bg-raised;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-surface text-ink hover:bg-raised;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+}

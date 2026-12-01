@@ -1,0 +1,201 @@
+'use client';
+
+import { useRef, useState } from 'react';
+
+interface Props {
+  onCreated: () => void;
+  onCancel: () => void;
+}
+
+export default function UploadPanel({ onCreated, onCancel }: Props) {
+  const [tab, setTab] = useState<'file' | 'url' | 'text'>('file');
+  const [url, setUrl] = useState('');
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [category, setCategory] = useState('Fiction');
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  async function submitFile() {
+    const file = fileRef.current?.files?.[0];
+    if (!file) {
+      setError('Choisissez un fichier (PDF, EPUB, DOCX, TXT).');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    const form = new FormData();
+    form.append('file', file);
+    form.append('title', title);
+    form.append('author', author);
+    form.append('category', category);
+    try {
+      const res = await fetch('/api/books', { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Import impossible');
+      onCreated();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Import impossible');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitUrl() {
+    if (!url.trim()) {
+      setError('Renseignez une URL.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/books', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'url', url, title, author, category })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Import impossible');
+      onCreated();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Import impossible');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitText() {
+    if (text.trim().length < 100) {
+      setError('Collez au moins quelques phrases (100 caractères minimum).');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/books', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'text', text, title, author, category })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Import impossible');
+      onCreated();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Import impossible');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const tabs = [
+    { id: 'file', label: 'Fichier' },
+    { id: 'url', label: 'URL web' },
+    { id: 'text', label: 'Coller un texte' }
+  ] as const;
+
+  return (
+    <div className="card p-6">
+      <div className="flex gap-1.5">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              tab === t.id ? 'bg-accent text-accent-ink' : 'border border-line text-muted hover:text-ink'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="label">Titre du livre</label>
+          <input className="field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titre (facultatif — déduit sinon)" />
+        </div>
+        <div>
+          <label className="label">Auteur</label>
+          <input className="field" value={author} onChange={(e) => setAuthor(e.target.value)} placeholder="Auteur (facultatif)" />
+        </div>
+        <div className="sm:col-span-2">
+          <label className="label">Catégorie</label>
+          <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
+            {['Fiction', 'Classique', 'Développement personnel', 'Essai', 'Poésie', 'Théâtre', 'Science', 'Histoire', 'Autre'].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {tab === 'file' && (
+        <div className="mt-4">
+          <label
+            className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-line px-6 py-10 text-center transition-colors hover:border-accent/60"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (fileRef.current && e.dataTransfer.files[0]) {
+                fileRef.current.files = e.dataTransfer.files;
+              }
+            }}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-muted" aria-hidden>
+              <path d="M12 16V4m0 0 4 4m-4-4-4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <p className="mt-2 text-sm font-medium">Glissez un fichier ou cliquez</p>
+            <p className="mt-1 text-xs text-muted">PDF, EPUB, DOCX, TXT, MD — 15 Mo max.</p>
+            <input ref={fileRef} type="file" accept=".pdf,.epub,.docx,.txt,.md" className="sr-only" />
+          </label>
+        </div>
+      )}
+
+      {tab === 'url' && (
+        <div className="mt-4">
+          <label className="label">URL de la page ou du PDF</label>
+          <input
+            className="field"
+            type="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://exemple.com/article-ou-document.pdf"
+          />
+          <p className="mt-2 text-xs text-muted">
+            Les adresses internes et privées sont bloquées pour votre sécurité.
+          </p>
+        </div>
+      )}
+
+      {tab === 'text' && (
+        <div className="mt-4">
+          <label className="label">Texte</label>
+          <textarea
+            className="field min-h-40"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Collez ici le contenu de votre document…"
+          />
+        </div>
+      )}
+
+      {error && (
+        <p className="mt-4 rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>
+      )}
+
+      <div className="mt-5 flex justify-end gap-2">
+        <button onClick={onCancel} className="btn-ghost">
+          Annuler
+        </button>
+        <button
+          onClick={() => (tab === 'file' ? submitFile() : tab === 'url' ? submitUrl() : submitText())}
+          className="btn-primary"
+          disabled={busy}
+        >
+          {busy ? 'Extraction en cours…' : 'Importer et analyser'}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,39 @@
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import AuthForm from '../login/AuthForm';
+import { getSessionUser } from '@/lib/api-auth';
+import { Logo } from '@/components/Logo';
+
+export const dynamic = 'force-dynamic';
+
+export default async function RegisterPage() {
+  const user = await getSessionUser();
+  if (user) redirect('/library');
+
+  return (
+    <div className="flex min-h-screen items-center justify-center px-5 py-12">
+      <div className="w-full max-w-md">
+        <div className="mb-8 flex justify-center">
+          <Link href="/">
+            <Logo />
+          </Link>
+        </div>
+        <div className="card p-8">
+          <h1 className="text-xl font-bold tracking-tight">Créer votre compte</h1>
+          <p className="mt-1 text-sm text-muted">
+            Le premier compte créé devient administrateur de la plateforme.
+          </p>
+          <div className="mt-6">
+            <AuthForm mode="register" />
+          </div>
+        </div>
+        <p className="mt-6 text-center text-sm text-muted">
+          Déjà inscrit ?{' '}
+          <Link href="/login" className="font-medium text-accent hover:underline">
+            Se connecter
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

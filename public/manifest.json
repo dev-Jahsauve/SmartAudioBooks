@@ -1,0 +1,13 @@
+{
+  "name": "SmartAudioBook — Écoute tes livres partout",
+  "short_name": "SmartAudioBook",
+  "description": "Transformez vos documents en livres audio. Bibliothèque, lecteur intelligent, synchronisation.",
+  "start_url": "/library",
+  "display": "standalone",
+  "background_color": "#0C0E12",
+  "theme_color": "#297A74",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
