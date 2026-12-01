@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
-  const store = getStore();
+  const store = await getStore();
   let body: { name?: string; email?: string; password?: string };
   try {
     body = await req.json();
@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
 
   const user = store.createUser(email, name, hashPassword(password), role);
   store.log('info', 'auth.register', `Nouveau compte créé : ${email}`, user.id, { role });
+  await store.flushRemote();
 
   const token = await signSession({ sub: user.id, email: user.email, role: user.role });
   const res = Response.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role } });

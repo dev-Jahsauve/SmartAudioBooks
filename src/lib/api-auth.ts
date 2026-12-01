@@ -7,7 +7,12 @@ export async function getSessionUser(): Promise<User | null> {
   const token = cookies().get(SESSION_COOKIE)?.value;
   const payload = await verifySession(token);
   if (!payload) return null;
-  const user = getStore().getUser(payload.sub);
+  let store = await getStore();
+  let user = store.getUser(payload.sub);
+  if (!user) {
+    await store.reloadFromRemote();
+    user = store.getUser(payload.sub);
+  }
   if (!user || user.banned) return null;
   return user;
 }

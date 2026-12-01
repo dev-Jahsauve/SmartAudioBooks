@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(_req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book) return forbidden();
   if (book.userId !== user.id && book.visibility !== 'public') return forbidden();

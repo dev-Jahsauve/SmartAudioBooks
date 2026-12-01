@@ -8,6 +8,6 @@ export async function GET() {
   const user = await getSessionUser();
   if (!user) return unauthorized();
   if (user.role !== 'admin') return forbidden();
-  const store = getStore();
+  const store = await getStore();
   return Response.json({ stats: store.stats() });
 }

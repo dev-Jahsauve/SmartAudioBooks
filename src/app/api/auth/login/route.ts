@@ -6,7 +6,7 @@ import { signSession, SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/session';
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
-  const store = getStore();
+  const store = await getStore();
   let body: { email?: string; password?: string };
   try {
     body = await req.json();
@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
 
   const email = (body.email || '').trim().toLowerCase();
   const password = body.password || '';
+  await store.reloadFromRemote();
   const user = store.getUserByEmail(email);
 
   if (!user || !verifyPassword(password, user.passwordHash)) {

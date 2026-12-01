@@ -19,7 +19,7 @@ function hashHue(input: string): number {
 export async function GET(req: NextRequest) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const scope = req.nextUrl.searchParams.get('scope') || 'mine';
 
   let books;
@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
 
   const contentType = req.headers.get('content-type') || '';
 
@@ -139,6 +139,7 @@ export async function POST(req: NextRequest) {
       source,
       words: book.wordCount
     });
+    await store.flushRemote();
 
     return Response.json({
       book: {

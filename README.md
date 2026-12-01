@@ -59,10 +59,11 @@ Le premier compte créé devient **administrateur**.
 
 ### Persistance des données
 
-En local, les données sont stockées dans `.data/db.json`. Sur Vercel (filesystem éphémère), elles vivent en mémoire : l'application fonctionne intégralement mais les comptes et livres sont réinitialisés à chaque instance froide. Pour la production, branchez une base persistante :
+En local, les données sont stockées dans `.data/db.json`. Sur Vercel (filesystem éphémère), sans configuration supplémentaire elles vivent en mémoire : l'application fonctionne intégralement mais les comptes et livres sont réinitialisés à chaque instance froide.
 
-- **Vercel Postgres / Neon / Supabase** : implémenter l'interface `Store` (`src/lib/store/index.ts`) avec les mêmes méthodes — la couche est volontairement isolée pour que l'adaptateur soit un simple fichier supplémentaire ;
-- ou **Vercel Blob / Upstash Redis** pour les contenus.
+**Persistance immédiate (recommandé)** : créez une base **Upstash Redis** depuis Vercel → onglet **Storage** → Marketplace (plan gratuit) → connectez le projet → redéployez. Les variables `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` sont injectées automatiquement et toutes les données (comptes, livres, progression) deviennent persistantes, sans aucune autre configuration.
+
+Pour une base relationnelle (Vercel Postgres / Neon / Supabase), implémenter l'interface `Store` (`src/lib/store/index.ts`) avec les mêmes méthodes — la couche est volontairement isolée pour que l'adaptateur soit un simple fichier supplémentaire.
 
 ## TTS
 

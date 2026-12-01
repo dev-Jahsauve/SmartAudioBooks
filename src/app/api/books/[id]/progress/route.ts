@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(_req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book || book.userId !== user.id) return forbidden();
   const progress = store.getProgress(book.id, user.id);
@@ -18,7 +18,7 @@ export async function GET(_req: NextRequest, ctx: { params: { id: string } }) {
 export async function PUT(req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book || book.userId !== user.id) return forbidden();
 

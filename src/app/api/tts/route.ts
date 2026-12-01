@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
   });
 
   if (!result) {
-    const store = getStore();
+    const store = await getStore();
     store.log('warn', 'tts.fallback', 'TTS serveur indisponible : bascule voix navigateur', user.id);
     return Response.json(
       { error: 'Aucun fournisseur TTS configuré. Utilisez la voix du navigateur.', fallback: 'browser' },
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const store = getStore();
+  const store = await getStore();
   store.log('info', 'tts.generate', `Audio généré (${result.provider}, ${result.cached ? 'cache' : 'API'})`, user.id);
 
   return new Response(new Uint8Array(result.audio), {

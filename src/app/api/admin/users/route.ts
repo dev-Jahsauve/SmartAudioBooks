@@ -9,7 +9,7 @@ export async function GET() {
   const user = await getSessionUser();
   if (!user) return unauthorized();
   if (user.role !== 'admin') return forbidden();
-  const store = getStore();
+  const store = await getStore();
   return Response.json({
     users: store.listUsers().map((u) => ({
       id: u.id,
@@ -27,7 +27,7 @@ export async function PATCH(req: NextRequest) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
   if (user.role !== 'admin') return forbidden();
-  const store = getStore();
+  const store = await getStore();
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body.id !== 'string') return badRequest('Identifiant requis');
@@ -41,5 +41,6 @@ export async function PATCH(req: NextRequest) {
   const updated = store.updateUser(body.id, patch);
   if (!updated) return Response.json({ error: 'Utilisateur introuvable' }, { status: 404 });
   store.log('info', 'admin.user_update', `Compte ${updated.email} modifié (${JSON.stringify(patch)})`, user.id);
+  await store.flushRemote();
   return Response.json({ ok: true });
 }

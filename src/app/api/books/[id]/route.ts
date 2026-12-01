@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(_req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book) return Response.json({ error: 'Livre introuvable' }, { status: 404 });
 
@@ -54,7 +54,7 @@ export async function GET(_req: NextRequest, ctx: { params: { id: string } }) {
 export async function PATCH(req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book) return Response.json({ error: 'Livre introuvable' }, { status: 404 });
   if (book.userId !== user.id && user.role !== 'admin') return forbidden();
@@ -75,7 +75,7 @@ export async function PATCH(req: NextRequest, ctx: { params: { id: string } }) {
 export async function DELETE(_req: NextRequest, ctx: { params: { id: string } }) {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const book = store.getBook(ctx.params.id);
   if (!book) return Response.json({ error: 'Livre introuvable' }, { status: 404 });
   if (book.userId !== user.id && user.role !== 'admin') return forbidden();
@@ -83,5 +83,6 @@ export async function DELETE(_req: NextRequest, ctx: { params: { id: string } })
 
   store.deleteBook(book.id);
   store.log('info', 'book.delete', `Livre supprimé : ${book.title}`, user.id);
+  await store.flushRemote();
   return Response.json({ ok: true });
 }

@@ -3,6 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import type { Book, Chapter, LogEntry, Progress, Role, User } from './types';
 import { buildCatalog } from './catalog';
+import { remoteConfig, remoteGet, remoteSet } from './remote';
 
 interface DbShape {
   users: Record<string, User>;
@@ -20,11 +21,15 @@ export class Store {
   db: DbShape;
   private file: string | null = null;
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private remoteTimer: ReturnType<typeof setTimeout> | null = null;
+  private hydratePromise: Promise<void> | null = null;
   persistent: boolean;
+  remote: boolean;
 
   constructor() {
     this.db = emptyDb();
     this.persistent = this.tryLoad();
+    this.remote = !!remoteConfig();
   }
 
   private tryLoad(): boolean {
@@ -46,15 +51,56 @@ export class Store {
   save() {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     const file = this.file;
-    if (!file) return;
-    this.saveTimer = setTimeout(() => {
-      try {
-        fs.writeFileSync(file, JSON.stringify(this.db));
-      } catch {
-        this.file = null;
-        this.persistent = false;
-      }
-    }, 250);
+    if (file) {
+      this.saveTimer = setTimeout(() => {
+        try {
+          fs.writeFileSync(file, JSON.stringify(this.db));
+        } catch {
+          this.file = null;
+          this.persistent = false;
+        }
+      }, 250);
+    }
+    if (remoteConfig()) {
+      if (this.remoteTimer) clearTimeout(this.remoteTimer);
+      this.remoteTimer = setTimeout(() => {
+        remoteSet(JSON.stringify(this.db)).catch(() => {});
+      }, 250);
+    }
+  }
+
+  async flushRemote(): Promise<void> {
+    if (!remoteConfig()) return;
+    if (this.remoteTimer) {
+      clearTimeout(this.remoteTimer);
+      this.remoteTimer = null;
+    }
+    try {
+      await remoteSet(JSON.stringify(this.db));
+    } catch {}
+  }
+
+  private async hydrate(): Promise<void> {
+    if (!remoteConfig()) return;
+    try {
+      const raw = await remoteGet();
+      if (raw) this.db = { ...emptyDb(), ...(JSON.parse(raw) as DbShape) };
+    } catch {}
+  }
+
+  async ready(): Promise<void> {
+    if (!this.hydratePromise) {
+      this.hydratePromise = this.hydrate().then(() => this.ensureSeed());
+    }
+    await this.hydratePromise;
+  }
+
+  async reloadFromRemote(): Promise<void> {
+    if (!remoteConfig()) return;
+    try {
+      const raw = await remoteGet();
+      if (raw) this.db = { ...emptyDb(), ...(JSON.parse(raw) as DbShape) };
+    } catch {}
   }
 
   id(): string {
@@ -202,19 +248,20 @@ export class Store {
       minutesEstimated: Math.round(words / 150),
       plays: books.reduce((sum, b) => sum + b.playCount, 0),
       logs: this.db.logs.length,
-      persistent: this.persistent
+      persistent: this.persistent,
+      remote: this.remote
     };
   }
 }
 
 const globalForStore = globalThis as unknown as { __sabStore?: Store };
 
-export function getStore(): Store {
+export async function getStore(): Promise<Store> {
   if (!globalForStore.__sabStore) {
     globalForStore.__sabStore = new Store();
   }
   const store = globalForStore.__sabStore;
-  store.ensureSeed();
+  await store.ready();
   return store;
 }
 

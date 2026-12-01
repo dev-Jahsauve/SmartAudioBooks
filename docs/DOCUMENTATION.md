@@ -125,6 +125,7 @@ Variables locales (`.env.local`) :
 | `SESSION_SECRET` | ✅ prod | Clé de signature des sessions JWT (`openssl rand -base64 48`) |
 | `ADMIN_EMAILS` | — | Emails qui obtiennent le rôle admin à l'inscription (virgules) |
 | `DATA_DIR` | — | Dossier de persistance (défaut `.data`) |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | — | Persistance distante (injectées automatiquement par Vercel via Storage → Upstash Redis) |
 | `OPENAI_API_KEY` | — | TTS serveur OpenAI |
 | `OPENAI_TTS_BASE_URL` / `OPENAI_TTS_MODEL` | — | Endpoint/modèle TTS (compatibles avec tout service « OpenAI-compatible ») |
 | `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` | — | TTS serveur ElevenLabs |
@@ -149,9 +150,12 @@ Scripts : `npm run dev` · `npm run build` · `npm start`.
 |---|---|---|
 | Local | `.data/db.json` | Persistance complète |
 | Vercel (sans base) | Mémoire | Tout fonctionne, mais comptes/livres réinitialisés à chaque instance froide |
-| Vercel + base | À brancher | Persistance complète |
+| Vercel + Upstash Redis | Redis (REST) | Persistance complète |
+| Vercel + base SQL | À brancher | Persistance complète |
 
-Pour brancher une base : implémenter l'interface `Store` (`src/lib/store/index.ts`) avec les mêmes méthodes via **Vercel Postgres**, **Neon** ou **Supabase** — la couche est volontairement isolée pour que l'adaptateur soit un simple fichier supplémentaire.
+**Brancher Upstash Redis (recommandé, gratuit)** : dans Vercel → onglet **Storage** → **Marketplace** → **Upstash Redis** → plan gratuit → connecter le projet → redéployer. Les variables `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` sont injectées automatiquement ; l'application détecte la base au démarrage et persiste comptes, livres et progression.
+
+Pour une base relationnelle : implémenter l'interface `Store` (`src/lib/store/index.ts`) avec les mêmes méthodes via **Vercel Postgres**, **Neon** ou **Supabase** — la couche est volontairement isolée pour que l'adaptateur soit un simple fichier supplémentaire.
 
 ---
 

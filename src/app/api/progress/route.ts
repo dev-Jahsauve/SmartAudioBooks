@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return unauthorized();
-  const store = getStore();
+  const store = await getStore();
   const items = store
     .listProgressForUser(user.id)
     .map((p) => {
