@@ -27,12 +27,14 @@ export async function GET(req: NextRequest) {
     const data = (await res.json()) as {
       query?: { search?: { title: string; snippet: string; wordcount: number }[] };
     };
-    const results = (data.query?.search || []).map((r) => ({
-      title: r.title,
-      snippet: (r.snippet || '').replace(/<[^>]+>/g, ''),
-      words: r.wordcount || 0,
-      chapters: 0
-    }));
+    const results = (data.query?.search || [])
+      .filter((r) => !r.title.includes('/'))
+      .map((r) => ({
+        title: r.title,
+        snippet: (r.snippet || '').replace(/<[^>]+>/g, ''),
+        words: r.wordcount || 0,
+        chapters: 0
+      }));
 
     const candidates = results.filter((r) => r.words > 0 && r.words < 400).slice(0, 3);
     await Promise.all(

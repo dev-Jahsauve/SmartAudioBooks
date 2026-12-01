@@ -271,7 +271,7 @@ export default function UploadPanel({ onCreated, onCancel }: Props) {
                       {r.snippet && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{r.snippet}</p>}
                       {r.chapters && r.chapters > 1 ? (
                         <p className="mt-1 text-xs text-accent">
-                          Livre complet · {r.chapters} chapitres · import en 1 clic
+                          Livre complet, plusieurs chapitres · import en 1 clic
                         </p>
                       ) : r.words ? (
                         <p className="mt-1 text-xs text-accent">
