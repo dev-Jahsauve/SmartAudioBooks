@@ -33,6 +33,13 @@ export default async function RegisterPage() {
             Se connecter
           </Link>
         </p>
+        <p className="mt-3 text-center text-xs text-muted">
+          En créant un compte, vous acceptez notre{' '}
+          <Link href="/privacy" className="text-accent hover:underline">
+            politique de confidentialité
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

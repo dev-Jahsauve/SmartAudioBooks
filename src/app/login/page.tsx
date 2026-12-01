@@ -31,6 +31,11 @@ export default async function LoginPage() {
             Créer un compte
           </Link>
         </p>
+        <p className="mt-3 text-center text-xs text-muted">
+          <Link href="/privacy" className="hover:text-ink hover:underline">
+            Politique de confidentialité
+          </Link>
+        </p>
       </div>
     </div>
   );

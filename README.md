@@ -10,6 +10,7 @@
 SmartAudioBook transforme vos documents (PDF, EPUB, DOCX, TXT, pages web, texte collé) en livres audio chapitrés, avec bibliothèque personnelle, lecteur intelligent, progression synchronisée, console d'administration et supervision.
 
 - **Documentation complète (téléchargeable)** → [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
+- **Politique de confidentialité** → page publique [`/privacy`](src/app/privacy/page.tsx)
 - **Architecture** : monolithe modulaire Next.js (App Router) → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **Audit de la plateforme cible** → [docs/AUDIT-PLATEFORME.md](docs/AUDIT-PLATEFORME.md)
 

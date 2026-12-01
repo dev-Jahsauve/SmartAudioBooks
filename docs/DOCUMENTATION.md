@@ -195,6 +195,10 @@ Codes d'erreur : `400` requête invalide · `401` non authentifié · `403` acc�
 - **Journalisation** : échecs d'authentification, imports, TTS et actions admin tracés dans le journal d'audit.
 - **Secrets** : jamais côté client ; `.env*` exclu du dépôt (voir `.gitignore`).
 
+### 7.1 Confidentialité
+
+La politique de confidentialité complète est publiée sur la page publique **`/privacy`** (RGPD) : données collectées (compte, textes importés, progression, journal), finalités, traitement TTS (local par défaut, fournisseurs tiers si activés), cookies (`sab_session`, `sab-theme`), partage, conservation, droits utilisateurs. À compléter par les coordonnées du responsable de traitement avant exploitation commerciale.
+
 ---
 
 ## 7 bis. Publicités (politique anti-intrusion)

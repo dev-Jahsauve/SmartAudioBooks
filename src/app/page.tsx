@@ -104,7 +104,12 @@ export default function LandingPage() {
       <footer className="border-t border-line/60 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-muted sm:flex-row">
           <Logo compact />
-          <p>© {new Date().getFullYear()} SmartAudioBook — Écosystème SmartEbooks</p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="hover:text-ink">
+              Politique de confidentialité
+            </Link>
+            <p>© {new Date().getFullYear()} SmartAudioBook — Écosystème SmartEbooks</p>
+          </div>
         </div>
       </footer>
     </div>
