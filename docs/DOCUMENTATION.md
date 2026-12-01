@@ -40,7 +40,7 @@ SmartAudioBook transforme vos documents (PDF, EPUB, DOCX, TXT, pages web, texte 
 | Moteur | Prérequis | Qualité |
 |---|---|---|
 | Web Speech API (navigateur) | aucun — actif par défaut | dépend du système |
-| OpenAI TTS (`tts-1`) | variable `OPENAI_API_KEY` | voix naturelles FR/EN |
+| OpenAI TTS (`gpt-4o-mini-tts`) | variable `OPENAI_API_KEY` | voix naturelles FR/EN |
 | ElevenLabs (multilingue v2) | variable `ELEVENLABS_API_KEY` | voix premium FR/EN |
 
 ---

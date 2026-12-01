@@ -67,7 +67,7 @@ En local, les données sont stockées dans `.data/db.json`. Sur Vercel (filesyst
 
 | Fournisseur | Variables | Statut sans clé |
 |---|---|---|
-| OpenAI (`tts-1`, 6 voix FR/EN) | `OPENAI_API_KEY` (+ `OPENAI_TTS_BASE_URL`, `OPENAI_TTS_MODEL`) | bascule navigateur |
+| OpenAI (`gpt-4o-mini-tts`, voix FR/EN) | `OPENAI_API_KEY` (+ `OPENAI_TTS_BASE_URL`, `OPENAI_TTS_MODEL`) | bascule navigateur |
 | ElevenLabs (multilingue v2) | `ELEVENLABS_API_KEY` (+ `ELEVENLABS_VOICE_ID`) | bascule navigateur |
 | Web Speech API | aucune | actif par défaut |
 | Publicité (AdSense) | `NEXT_PUBLIC_ADSENSE_CLIENT` | désactivée (aucune pub affichée) |

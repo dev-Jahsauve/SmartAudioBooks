@@ -91,7 +91,7 @@ export async function synthesize(opts: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: process.env.OPENAI_TTS_MODEL || 'tts-1',
+          model: process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',
           input: text,
           voice: opts.voice,
           speed,
