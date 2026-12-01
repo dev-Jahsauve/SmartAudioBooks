@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { getStore } from '@/lib/store';
 import { getSessionUser, unauthorized } from '@/lib/api-auth';
 import { extractFromUpload, fetchUrlText, detectLanguage } from '@/lib/extract';
+import { expandWikisourceBook } from '@/lib/wikisource';
 import { makeChapters } from '@/lib/store/catalog';
 
 export const runtime = 'nodejs';
@@ -99,6 +100,12 @@ export async function POST(req: NextRequest) {
         text = result.text;
         if (!title) title = result.title || 'Document web';
         if (!author) author = 'Source web';
+        const wikiMatch = String(body.url || '').match(/^https:\/\/fr\.wikisource\.org\/api\/rest_v1\/page\/html\/([^?#]+)/);
+        if (wikiMatch && text.length < 2500) {
+          const pageTitle = decodeURIComponent(wikiMatch[1]).replace(/_/g, ' ');
+          const expanded = await expandWikisourceBook(pageTitle);
+          if (expanded && expanded.text.length > text.length) text = expanded.text;
+        }
       } else if (body.mode === 'text') {
         source = 'text';
         text = String(body.text || '');

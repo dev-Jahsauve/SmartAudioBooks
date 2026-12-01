@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { getSessionUser, unauthorized, badRequest } from '@/lib/api-auth';
+import { wikisourceSubpages } from '@/lib/wikisource';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -29,9 +30,19 @@ export async function GET(req: NextRequest) {
     const results = (data.query?.search || []).map((r) => ({
       title: r.title,
       snippet: (r.snippet || '').replace(/<[^>]+>/g, ''),
-      words: r.wordcount || 0
+      words: r.wordcount || 0,
+      chapters: 0
     }));
-    return Response.json({ results, source: 'Wikisource — domaine public' });
+
+    const candidates = results.filter((r) => r.words > 0 && r.words < 400).slice(0, 3);
+    await Promise.all(
+      candidates.map(async (r) => {
+        const info = await wikisourceSubpages(r.title);
+        if (info && info.titles.length >= 2) r.chapters = info.titles.length;
+      })
+    );
+
+    return Response.json({ results, source: 'Wikisource — livres libres de droits' });
   } catch {
     return Response.json({ error: 'Recherche indisponible pour le moment' }, { status: 502 });
   }

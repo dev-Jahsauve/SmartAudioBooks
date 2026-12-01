@@ -13,6 +13,7 @@ interface RefResult {
   title: string;
   snippet: string;
   words?: number;
+  chapters?: number;
 }
 
 export default function UploadPanel({ onCreated, onCancel }: Props) {
@@ -268,7 +269,11 @@ export default function UploadPanel({ onCreated, onCancel }: Props) {
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{r.title}</p>
                       {r.snippet && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{r.snippet}</p>}
-                      {r.words ? (
+                      {r.chapters && r.chapters > 1 ? (
+                        <p className="mt-1 text-xs text-accent">
+                          Livre complet · {r.chapters} chapitres · import en 1 clic
+                        </p>
+                      ) : r.words ? (
                         <p className="mt-1 text-xs text-accent">
                           ≈ {Math.max(1, Math.round(r.words / 150))} min d'écoute · {r.words.toLocaleString('fr-FR')} mots
                         </p>

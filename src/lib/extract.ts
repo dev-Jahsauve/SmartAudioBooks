@@ -21,13 +21,13 @@ function decodeEntities(s: string): string {
 }
 
 export function stripHtml(html: string): string {
-  let s = html
+  let s = decodeEntities(html)
     .replace(/<(script|style|head|nav|footer|aside)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|div|h[1-6]|li|tr|section|article)>/gi, '\n\n')
     .replace(/<\/h[1-6]>/gi, '\n\n')
     .replace(/<[^>]+>/g, ' ');
-  s = decodeEntities(s);
+  s = decodeEntities(s).replace(/<[^>]+>/g, ' ');
   return s
     .replace(/[ \t]+/g, ' ')
     .replace(/ ?\n ?/g, '\n')
