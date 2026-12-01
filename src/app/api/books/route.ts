@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 function hashHue(input: string): number {
   let h = 0;
@@ -75,7 +75,10 @@ export async function POST(req: NextRequest) {
       const file = form.get('file') as File | null;
       if (!file) return Response.json({ error: 'Aucun fichier reçu' }, { status: 400 });
       if (file.size > MAX_UPLOAD_BYTES)
-        return Response.json({ error: 'Fichier trop volumineux (15 Mo maximum)' }, { status: 413 });
+        return Response.json(
+          { error: 'Fichier trop volumineux (4 Mo maximum). Pour un document plus long, utilisez l’onglet « Coller un texte » ou l’URL du document.' },
+          { status: 413 }
+        );
       title = (form.get('title') as string) || undefined;
       author = (form.get('author') as string) || undefined;
       category = (form.get('category') as string) || 'Autre';

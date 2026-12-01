@@ -58,7 +58,7 @@ SmartAudioBook transforme vos documents (PDF, EPUB, DOCX, TXT, pages web, texte 
 
 Depuis **Bibliothèque → Ajouter un livre**, trois onglets :
 
-- **Fichier** : glissez un PDF, EPUB, DOCX, TXT ou MD (15 Mo max).
+- **Fichier** : glissez un PDF, EPUB, DOCX, TXT ou MD (4 Mo max).
 - **URL web** : collez l'adresse d'une page ou d'un PDF public (http/https uniquement ; adresses internes/privées bloquées).
 - **Coller un texte** : collez directement votre contenu (100 caractères minimum).
 
@@ -184,7 +184,7 @@ Toutes les routes (sauf `healthz`) exigent le cookie de session `sab_session`.
 | GET | `/api/admin/logs` | Journal d'audit (admin) |
 | GET | `/api/healthz` | Sonde publique |
 
-Codes d'erreur : `400` requête invalide · `401` non authentifié · `403` accès refusé / compte suspendu · `404` introuvable · `409` email déjà utilisé · `413` fichier > 15 Mo · `422` texte insuffisant · `501` TTS serveur non configuré.
+Codes d'erreur : `400` requête invalide · `401` non authentifié · `403` accès refusé / compte suspendu · `404` introuvable · `409` email déjà utilisé · `413` fichier > 4 Mo · `422` texte insuffisant · `501` TTS serveur non configuré.
 
 ---
 
@@ -194,7 +194,7 @@ Codes d'erreur : `400` requête invalide · `401` non authentifié · `403` acc�
 - **Mots de passe** : bcrypt, coût 10 ; jamais stockés ni journalisés en clair.
 - **Contrôle d'accès** : middleware Edge sur toutes les routes protégées + vérification de rôle pour `/admin` et les routes `/api/admin/*` ; chaque route API revérifie la session et la propriété des ressources.
 - **Anti-SSRF** : imports URL restreints à http/https, blocage de `localhost`, plages privées (10/8, 172.16/12, 192.168/16, 169.254/16), `::1` et endpoints metadata ; timeout 15 s.
-- **Uploads** : 15 Mo max, types contrôlés par extension et MIME, textes plafonnés à 2 M caractères.
+- **Uploads** : 4 Mo max, types contrôlés par extension et MIME, textes plafonnés à 2 M caractères.
 - **En-têtes HTTP** (appliqués dans `next.config.mjs`) : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
 - **Journalisation** : échecs d'authentification, imports, TTS et actions admin tracés dans le journal d'audit.
 - **Secrets** : jamais côté client ; `.env*` exclu du dépôt (voir `.gitignore`).

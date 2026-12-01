@@ -83,7 +83,7 @@ Cache audio serveur LRU (30 Mo), détection des contenus déjà générés, repr
 - Middleware Edge : routes protégées + contrôle de rôle pour `/admin`.
 - Imports URL : protocole restreint http/https, blocage des hôtes privés et metadata (anti-SSRF), timeout 15 s.
 - En-têtes de sécurité : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
-- Uploads limités (15 Mo), quotas de taille de texte, journalisation des échecs.
+- Uploads limités (4 Mo), quotas de taille de texte, journalisation des échecs.
 
 ## Structure
 

@@ -20,7 +20,7 @@ Légende : ✅ Natif · 🔧 Réalisable avec code personnalisé · 🌐 Dépend
 | PWA | 🔧 | Manifest + service worker (`public/`), installable, cache statique hors ligne |
 | Variables d'environnement | ✅ | `.env.local` en dev, variables du dashboard en prod (`SESSION_SECRET`, clés TTS, `ADMIN_EMAILS`) |
 | Déploiement | ✅ | Build Next.js standard (`npm run build`), zéro dépendance de base au build |
-| Limites de ressources | ⚠️ | Uploads plafonnés 15 Mo, textes ≤ 2 M caractères, TTS ≤ 4 000 caractères/requête, `maxDuration` 60 s sur les routes lourdes |
+| Limites de ressources | ⚠️ | Uploads plafonnés 4 Mo, textes ≤ 2 M caractères, TTS ≤ 4 000 caractères/requête, `maxDuration` 60 s sur les routes lourdes |
 
 ## Architecture retenue
 

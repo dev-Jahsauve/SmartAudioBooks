@@ -6,6 +6,7 @@ import { useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 import { usePlayer } from './PlayerProvider';
 import PlayerBar from './PlayerBar';
+import Assistant from './Assistant';
 
 export interface ShellUser {
   id: string;
@@ -130,6 +131,7 @@ export default function AppShell({ user, children }: { user: ShellUser; children
       </div>
 
       <PlayerBar />
+      <Assistant />
     </div>
   );
 }

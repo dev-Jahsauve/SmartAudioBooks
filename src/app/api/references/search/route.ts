@@ -1,0 +1,38 @@
+import { NextRequest } from 'next/server';
+import { getSessionUser, unauthorized, badRequest } from '@/lib/api-auth';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const WIKISOURCE_API = 'https://fr.wikisource.org/w/api.php';
+
+export async function GET(req: NextRequest) {
+  const user = await getSessionUser();
+  if (!user) return unauthorized();
+
+  const q = (req.nextUrl.searchParams.get('q') || '').trim();
+  if (q.length < 2) return badRequest('Recherche trop courte');
+
+  const url =
+    `${WIKISOURCE_API}?action=query&list=search&format=json&srlimit=8` +
+    `&srsearch=${encodeURIComponent(q)}&srprop=snippet|wordcount`;
+
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'SmartAudioBook/1.0 (+https://smartebooks.app)' },
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!res.ok) return Response.json({ error: 'Recherche indisponible pour le moment' }, { status: 502 });
+    const data = (await res.json()) as {
+      query?: { search?: { title: string; snippet: string; wordcount: number }[] };
+    };
+    const results = (data.query?.search || []).map((r) => ({
+      title: r.title,
+      snippet: (r.snippet || '').replace(/<[^>]+>/g, ''),
+      words: r.wordcount || 0
+    }));
+    return Response.json({ results, source: 'Wikisource — domaine public' });
+  } catch {
+    return Response.json({ error: 'Recherche indisponible pour le moment' }, { status: 502 });
+  }
+}
