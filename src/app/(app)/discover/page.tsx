@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import BookCover from '@/components/BookCover';
 import { formatDuration } from '@/lib/format';
+import AdSlot from '@/components/AdSlot';
 
 interface BookItem {
   id: string;
@@ -129,6 +130,8 @@ export default function DiscoverPage() {
           ))}
         </div>
       )}
+
+      {!loading && visible.length > 0 && <AdSlot slot="discover-bottom" className="mt-14" />}
     </div>
   );
 }

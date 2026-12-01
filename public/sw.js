@@ -1,8 +1,8 @@
-const CACHE = 'sab-static-v1';
-const STATIC_ASSETS = ['/', '/icon.svg', '/manifest.json'];
+const CACHE = 'sab-static-v2';
+const PRECACHE = ['/', '/icon.svg', '/icon-192.png', '/icon-512.png', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(STATIC_ASSETS)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}));
   self.skipWaiting();
 });
 
@@ -19,7 +19,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith('/_next/static/')) {
+  if (url.pathname.startsWith('/_next/static/') || /\.(png|svg|jpg|webp|woff2?)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>
@@ -36,7 +36,15 @@ self.addEventListener('fetch', (event) => {
 
   if (!url.pathname.startsWith('/api/')) {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request).then((hit) => hit || caches.match('/')))
+      fetch(request)
+        .then((res) => {
+          if (res.ok && request.mode === 'navigate') {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request).then((hit) => hit || caches.match('/')))
     );
   }
 });

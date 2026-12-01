@@ -32,7 +32,8 @@ SmartAudioBook transforme vos documents (PDF, EPUB, DOCX, TXT, pages web, texte 
 - État des services : stockage, fournisseur TTS actif.
 
 ### Plateforme
-- PWA installable (manifest + service worker, cache statique hors ligne).
+- **PWA installable** : icônes adaptées (192/512 + maskable), écran de démarrage, cache hors ligne (pages + ressources statiques), fallback réseau → cache.
+- **Publicité non intrusive** (désactivée par défaut) : slots discrets sous le contenu, jamais de popup/interstitiel, jamais pendant l'écoute — voir la politique dans la documentation.
 - Mode clair / sombre, responsive mobile-first.
 - `GET /api/healthz` : sonde de supervision.
 
@@ -69,6 +70,7 @@ En local, les données sont stockées dans `.data/db.json`. Sur Vercel (filesyst
 | OpenAI (`tts-1`, 6 voix FR/EN) | `OPENAI_API_KEY` (+ `OPENAI_TTS_BASE_URL`, `OPENAI_TTS_MODEL`) | bascule navigateur |
 | ElevenLabs (multilingue v2) | `ELEVENLABS_API_KEY` (+ `ELEVENLABS_VOICE_ID`) | bascule navigateur |
 | Web Speech API | aucune | actif par défaut |
+| Publicité (AdSense) | `NEXT_PUBLIC_ADSENSE_CLIENT` | désactivée (aucune pub affichée) |
 
 Cache audio serveur LRU (30 Mo), détection des contenus déjà générés, reprise automatique vers la voix navigateur en cas d'échec.
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
+import AdSlot from '@/components/AdSlot';
 
 const features = [
   {
@@ -94,6 +95,10 @@ export default function LandingPage() {
             Créer mon compte
           </Link>
         </section>
+
+        <div className="pb-8">
+          <AdSlot slot="landing-bottom" />
+        </div>
       </main>
 
       <footer className="border-t border-line/60 py-10">

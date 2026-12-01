@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import BookCover from '@/components/BookCover';
 import UploadPanel from '@/components/UploadPanel';
+import AdSlot from '@/components/AdSlot';
 import { formatDuration } from '@/lib/format';
 import { CATEGORIES } from '@/lib/store/types';
 
@@ -166,6 +167,8 @@ export default function LibraryPage() {
           ))}
         </div>
       )}
+
+      {filtered.length > 0 && <AdSlot slot="library-bottom" className="mt-14" />}
     </div>
   );
 }

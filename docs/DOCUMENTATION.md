@@ -128,6 +128,7 @@ Variables locales (`.env.local`) :
 | `OPENAI_API_KEY` | — | TTS serveur OpenAI |
 | `OPENAI_TTS_BASE_URL` / `OPENAI_TTS_MODEL` | — | Endpoint/modèle TTS (compatibles avec tout service « OpenAI-compatible ») |
 | `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` | — | TTS serveur ElevenLabs |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | — | Identifiant Google AdSense (`ca-pub-…`) — **aucune publicité n'est affichée sans cette variable** |
 
 Scripts : `npm run dev` · `npm run build` · `npm start`.
 
@@ -196,6 +197,24 @@ Codes d'erreur : `400` requête invalide · `401` non authentifié · `403` acc�
 
 ---
 
+## 7 bis. Publicités (politique anti-intrusion)
+
+La monétisation est **désactivée par défaut** : aucune publicité n'est servie tant que `NEXT_PUBLIC_ADSENSE_CLIENT` n'est pas défini.
+
+Quand elle est activée, la politique est stricte :
+
+| Règle | Application |
+|---|---|
+| Jamais de popup, pop-under ou interstitiel | Aucun code de ce type dans l'application |
+| Jamais dans le lecteur ni pendant l'écoute | Aucun slot sur `/book/[id]`, dans le mini-lecteur ou sur `/admin` |
+| Jamais en milieu de contenu | Slots uniquement **sous** les listes (bibliothèque, découverte) et en pied de landing |
+| Pas de décalage de mise en page (CLS) | Hauteur de slot réservée (≥ 90 px) avant chargement |
+| Chargement différé | Script AdSense en `lazyOnload`, après le contenu |
+| Signalétique claire | Chaque slot est étiqueté « Publicité » |
+| Désactivation immédiate | Supprimer la variable d'environnement suffit |
+
+Emplacements (3 max) : `landing-bottom`, `library-bottom`, `discover-bottom` (composant `src/components/AdSlot.tsx`).
+
 ## 8. Architecture technique
 
 Résumé — détails dans [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -238,6 +257,8 @@ Sans clé TTS configurée, la lecture utilise la voix du navigateur : elle néce
 **Comment redeviens-je admin ?** Le 1er compte d'une instance est admin ; sinon ajoutez votre email à `ADMIN_EMAILS` **avant** de créer le compte, ou faites-vous promouvoir par un admin existant.
 
 **PWA : installation.** Chrome/Edge : icône « Installer » dans la barre d'adresse. iOS Safari : Partager → « Sur l'écran d'accueil ».
+
+**Comment activer/désactiver les publicités ?** Ajoutez ou retirez simplement la variable `NEXT_PUBLIC_ADSENSE_CLIENT` puis redéployez — sans elle, aucun script publicitaire n'est même chargé.
 
 ---
 
