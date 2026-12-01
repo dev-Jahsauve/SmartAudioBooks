@@ -53,7 +53,7 @@ export default function DiscoverPage() {
     <div className="mx-auto max-w-6xl">
       <h1 className="text-2xl font-bold tracking-tight">Découvrir</h1>
       <p className="mt-1 text-sm text-muted">
-        Catalogue du domaine public, partagé par la plateforme. Vos livres personnels restent dans votre bibliothèque.
+        Catalogue de livres gratuits, partagé par la plateforme. Vos livres personnels restent dans votre bibliothèque.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-1.5">

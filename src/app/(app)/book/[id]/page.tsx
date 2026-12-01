@@ -189,13 +189,13 @@ export default function BookPage() {
                   <select className="field w-full sm:w-56 py-1.5" value={player.voice} onChange={(e) => player.setVoice(e.target.value)}>
                     {(player.ttsStatus?.serverAvailable
                       ? player.ttsStatus.voices
-                      : [{ id: 'browser:auto', label: 'Voix du navigateur' }]
+                      : [{ id: 'browser:auto', label: 'Voix de votre appareil' }]
                     ).map((v) => (
                       <option key={v.id} value={v.id}>
                         {v.label}
                       </option>
                     ))}
-                    <optgroup label="Voix du navigateur">
+                    <optgroup label="Voix de votre appareil">
                       <option value="browser:auto">Automatique (langue du livre)</option>
                       <option value="__browser_list" disabled>
                         — autres voix détectées —

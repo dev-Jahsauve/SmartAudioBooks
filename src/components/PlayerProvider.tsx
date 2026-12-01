@@ -237,7 +237,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         };
         audio.onerror = () => {
           setMode('speech');
-          setError('Lecture audio interrompue — bascule vers la voix du navigateur.');
+          setError('Lecture audio interrompue — poursuite avec la voix de votre appareil.');
           setPlaying(false);
         };
         if (startPosition > 0) {
@@ -253,7 +253,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       } catch (e) {
         setLoading(false);
         setMode('speech');
-        setError(e instanceof Error ? e.message : 'Erreur TTS serveur — voix du navigateur utilisée.');
+        setError(e instanceof Error ? e.message : 'Voix premium momentanément indisponible — lecture avec la voix de votre appareil.');
         if (playingRef.current) speakFromRef.current?.(Math.round(startPosition * CHARS_PER_SEC_BASE * speedRef.current));
       }
     },

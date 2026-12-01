@@ -13,54 +13,54 @@ const ANSWERS: Answer[] = [
     match: ['upload', 'fichier', 'import', 'taille', 'limite', 'mo', 'pdf', 'epub', 'docx'],
     label: 'Importer un fichier',
     reply:
-      "Pour importer : Bibliothèque → « Ajouter un livre » → onglet Fichier. Formats acceptés : PDF, EPUB, DOCX, TXT, MD. Limite actuelle : 4 Mo par fichier (version gratuite). Pour un document plus long, utilisez « Recherche en ligne », « URL web » ou « Coller un texte » : ces méthodes n'ont pas cette limite."
+      "Pour importer : Bibliothèque → « Ajouter un livre » → onglet Fichier. Formats acceptés : PDF, EPUB, DOCX, TXT. Limite actuelle : 4 Mo par fichier. Pour un document plus long, utilisez « Recherche en ligne », « Lien web » ou « Coller un texte » : sans limite de taille."
   },
   {
     match: ['audio', 'convertir', 'lecture', 'voix', 'tts', 'écouter', 'ecouter'],
     label: 'Conversion en audio',
     reply:
-      "C'est le cœur de l'app : après l'import, ouvrez le livre et lancez la lecture. La conversion est automatique, chapitre par chapitre, avec les voix du navigateur (gratuit, français et anglais). Vous pouvez choisir la voix, régler la vitesse, utiliser le minuteur de sommeil et reprendre où vous en étiez."
+      "Après l'import, ouvrez le livre et appuyez sur Lecture : la conversion en voix est automatique, chapitre par chapitre, en français ou en anglais. Vous pouvez choisir la voix, régler la vitesse, activer le minuteur de sommeil et reprendre où vous en étiez."
   },
   {
     match: ['recherche', 'référence', 'reference', 'wikisource', 'domaine public', 'trouver un livre'],
     label: 'Recherche en ligne',
     reply:
-      "Onglet « Recherche en ligne » : tapez un titre ou un auteur (ex. Maupassant, Hugo). Les résultats viennent de Wikisource (domaine public), avec une estimation de durée d'écoute. Un clic sur « Importer » crée le livre prêt à écouter, sans limite de taille."
+      "Onglet « Recherche en ligne » : tapez un titre ou un auteur (ex. Maupassant, Hugo). Vous verrez des livres libres de droits, avec la durée d'écoute estimée. Un clic sur « Importer » ajoute le livre à votre bibliothèque, prêt à écouter, sans limite de taille."
   },
   {
     match: ['gratuit', 'prix', 'payant', 'abonnement', 'coût', 'cout'],
     label: 'Tarifs',
     reply:
-      "Toutes les fonctions actuelles sont gratuites et illimitées : import, conversion audio, lecteur, hors ligne. Des options premium (voix ultra-réalistes type ElevenLabs) pourront être ajoutées plus tard avec des clés API, mais rien n'est requis pour utiliser l'app."
+      "Tout est gratuit pour le moment : import, lecture audio, lecteur, hors ligne. Des voix encore plus réalistes pourront être proposées plus tard en option payante, mais rien d'obligatoire : l'app reste entièrement utilisable sans payer."
   },
   {
     match: ['connexion', 'compte', 'mot de passe', 'inscription', 'login'],
     label: 'Compte & connexion',
     reply:
-      "Créez un compte avec email + mot de passe (page « Créer un compte »). Votre session reste active 7 jours sur l'app. Si la connexion échoue, vérifiez le mot de passe exact ; les données de votre bibliothèque sont sauvegardées automatiquement."
+      "Créez un compte avec votre email et un mot de passe (page « Créer un compte »), puis connectez-vous avec les mêmes informations. Vous restez connecté 7 jours. Si la connexion échoue, revérifiez votre mot de passe ; votre bibliothèque est sauvegardée automatiquement."
   },
   {
     match: ['données', 'donnees', 'privé', 'prive', 'confidentialité', 'confidentialite', 'sécurité', 'securite', 'rgpd'],
     label: 'Vos données',
     reply:
-      "Vos livres sont privés par défaut et sauvegardés de façon sécurisée. Rien n'est partagé sans votre action (visibility « public »). Aucune revente de données. Détails dans la page « Politique de confidentialité » en bas de la page d'accueil."
+      "Vos livres sont privés : vous seul les voyez, sauf si vous décidez de les partager. Vos informations ne sont jamais revendues. Tous les détails sont dans la page « Politique de confidentialité », accessible depuis la page d'accueil."
   },
   {
     match: ['hors ligne', 'offline', 'pwa', 'installer', 'application', 'téléphone', 'telephone'],
     label: 'Installer l\'app',
     reply:
-      "SmartAudioBook est une PWA : sur téléphone (Safari/Chrome), menu → « Ajouter à l'écran d'accueil ». Vous pourrez ensuite l'ouvrir comme une vraie app, et vos lectures déjà générées restent accessibles hors ligne."
+      "Oui ! Sur votre téléphone, ouvrez le menu (les trois points en haut à droite) puis choisissez « Ajouter à l'écran d'accueil ». SmartAudioBook s'ouvrira ensuite comme une vraie application, et vos lectures restent accessibles sans connexion."
   },
   {
     match: ['pub', 'publicité', 'publicite', 'ads'],
     label: 'Publicités',
     reply:
-      "Les publicités éventuelles sont discrètes et placées hors du lecteur : elles ne gênent jamais l'écoute. Aucune pub n'est affichée pendant une lecture en cours."
+      "Les publicités éventuelles sont discrètes et placées hors du lecteur : elles n'interrompent jamais l'écoute. Aucune publicité ne s'affiche pendant une lecture en cours."
   }
 ];
 
 const FALLBACK =
-  "Je peux vous aider sur : l'import de fichiers, la conversion en audio, la recherche en ligne de livres du domaine public, les comptes, vos données, l'installation sur téléphone et les publicités. Tapez un mot-clé ou choisissez une question ci-dessous.";
+  "Je peux vous aider sur : l'import de fichiers, la lecture en audio, la recherche de livres gratuits en ligne, votre compte, vos données, l'installation sur téléphone et les publicités. Tapez votre question ou choisissez un sujet ci-dessous.";
 
 export default function Assistant() {
   const [open, setOpen] = useState(false);

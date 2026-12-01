@@ -117,12 +117,12 @@ export default function AdminPage() {
             <li className="flex items-center justify-between">
               <span className="text-muted">Voix des lectures</span>
               <span className={`font-medium ${tts?.serverAvailable ? 'text-accent' : 'text-muted'}`}>
-                {tts?.serverAvailable ? 'Voix premium (API)' : 'Voix du navigateur'}
+                {tts?.serverAvailable ? 'Voix premium (option)' : 'Voix de votre appareil'}
               </span>
             </li>
             <li className="flex items-center justify-between">
               <span className="text-muted">Catalogue public</span>
-              <span className="font-medium">{stats?.catalogBooks} livres (domaine public)</span>
+              <span className="font-medium">{stats?.catalogBooks} livres gratuits</span>
             </li>
           </ul>
         </div>

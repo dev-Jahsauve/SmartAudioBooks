@@ -251,7 +251,7 @@ export default function UploadPanel({ onCreated, onCancel }: Props) {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && searchReferences()}
               placeholder="Rechercher un livre ou un auteur… (ex. Maupassant)"
-              aria-label="Rechercher un livre dans le domaine public"
+              aria-label="Rechercher un livre gratuit"
             />
             <button onClick={searchReferences} className="btn-primary shrink-0" disabled={searching}>
               {searching ? '…' : 'Rechercher'}
@@ -288,7 +288,7 @@ export default function UploadPanel({ onCreated, onCancel }: Props) {
           )}
 
           <p className="mt-3 text-xs text-muted">
-            Source : Wikisource (domaine public). L'import crée directement un livre prêt à écouter.
+            Source : Wikisource, une bibliothèque de livres gratuits et libres de droits. L'import crée directement un livre prêt à écouter.
           </p>
         </div>
       )}
