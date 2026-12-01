@@ -38,11 +38,11 @@ export default function AppShell({ user, children }: { user: ShellUser; children
   return (
     <div className="flex min-h-screen">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-line bg-surface transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform overflow-y-auto border-r border-line bg-surface shadow-lift transition-transform duration-300 ease-out lg:static lg:shadow-none lg:translate-x-0 ${
           menuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center px-5">
+        <div className="flex h-16 items-center justify-between px-5">
           <Link href="/library" className="flex items-center gap-2 font-semibold tracking-tight">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-accent-ink">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
@@ -51,6 +51,15 @@ export default function AppShell({ user, children }: { user: ShellUser; children
             </span>
             Smart<span className="-ml-2 text-accent">Audio</span>Book
           </Link>
+          <button
+            className="btn-ghost h-8 w-8 p-0 lg:hidden"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Fermer le menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
         <nav className="mt-2 space-y-1 px-3">
           {items.map((item) => {
@@ -86,28 +95,38 @@ export default function AppShell({ user, children }: { user: ShellUser; children
       </aside>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenuOpen(false)} />
+        <div className="animate-fade-in fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenuOpen(false)} />
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line/60 bg-canvas/85 px-4 backdrop-blur md:px-8">
-          <button className="btn-ghost h-9 w-9 p-0 lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="btn-ghost h-9 w-9 p-0 lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <Link href="/library" className="flex items-center gap-1.5 font-semibold tracking-tight lg:hidden">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-accent text-accent-ink">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                  <path d="M12 3v18M3 7v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7" />
+                </svg>
+              </span>
+              <span className="text-sm">Smart<span className="-ml-1 text-accent">Audio</span>Book</span>
+            </Link>
+          </div>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-2">
             {user.role === 'admin' && (
               <Link href="/admin" className="hidden text-xs font-medium text-muted hover:text-ink sm:block">
-                Console admin
+                Espace admin
               </Link>
             )}
             <ThemeToggle />
           </div>
         </header>
 
-        <main className={`flex-1 px-4 py-6 md:px-8 ${book ? 'pb-40' : 'pb-10'}`}>{children}</main>
+        <main key={pathname} className={`flex-1 px-4 py-6 motion-safe:animate-fade-up md:px-8 ${book ? 'pb-40' : 'pb-10'}`}>{children}</main>
       </div>
 
       <PlayerBar />

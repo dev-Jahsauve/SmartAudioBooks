@@ -14,8 +14,8 @@ export default function PlayerBar() {
   const remaining = Math.max(0, duration - position);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 shadow-lift backdrop-blur">
-      <div className="mx-auto max-w-5xl px-4 py-3">
+    <div className="animate-player-in fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 shadow-lift backdrop-blur">
+      <div className="mx-auto max-w-5xl px-3 py-2.5 sm:px-4 sm:py-3">
         <div className="flex items-center gap-3">
           <div
             className="hidden h-11 w-11 shrink-0 rounded-lg sm:block"
@@ -80,9 +80,20 @@ export default function PlayerBar() {
           </button>
         </div>
 
-        <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${pct}%` }} />
-        </div>
+        <button
+          type="button"
+          className="mt-2.5 block h-4 w-full cursor-pointer"
+          aria-label="Position dans le chapitre"
+          onClick={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+            player.seekTo(ratio * duration);
+          }}
+        >
+          <span className="block h-1 w-full overflow-hidden rounded-full bg-line transition-colors hover:bg-line/70">
+            <span className="block h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${pct}%` }} />
+          </span>
+        </button>
 
         {player.error && (
           <p className="mt-2 truncate text-xs text-danger">{player.error}</p>

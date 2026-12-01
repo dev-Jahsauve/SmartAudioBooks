@@ -86,18 +86,18 @@ export default function AdminPage() {
         { label: 'Livres importés', value: stats.userBooks },
         { label: 'Minutes d’écoute estimées', value: stats.minutesEstimated.toLocaleString('fr-FR') },
         { label: 'Lancements de lecture', value: stats.plays },
-        { label: 'Entrées de journal', value: stats.logs }
+        { label: 'Événements enregistrés', value: stats.logs }
       ]
     : [];
 
   return (
     <div className="mx-auto max-w-6xl">
       <h1 className="text-2xl font-bold tracking-tight">Administration</h1>
-      <p className="mt-1 text-sm text-muted">Supervision de la plateforme : comptes, catalogue, journal d’audit et état des services.</p>
+      <p className="mt-1 text-sm text-muted">Vue d’ensemble de votre plateforme : comptes, catalogue et activité récente.</p>
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {cards.map((c) => (
-          <div key={c.label} className="card p-4">
+          <div key={c.label} className="card lift p-4">
             <p className="text-2xl font-bold tracking-tight">{c.value}</p>
             <p className="mt-1 text-xs leading-tight text-muted">{c.label}</p>
           </div>
@@ -106,20 +106,18 @@ export default function AdminPage() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="card p-5">
-          <h2 className="text-sm font-semibold">État des services</h2>
+          <h2 className="text-sm font-semibold">Fonctionnement</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li className="flex items-center justify-between">
-              <span className="text-muted">Stockage des données</span>
+              <span className="text-muted">Sauvegarde des données</span>
               <span className={`font-medium ${stats?.persistent ? 'text-accent' : 'text-danger'}`}>
-                {stats?.persistent ? 'Fichier persistant' : 'Mémoire (sans clé DB)'}
+                {stats?.persistent ? 'Activée' : 'Base de données à connecter'}
               </span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="text-muted">TTS serveur</span>
+              <span className="text-muted">Voix des lectures</span>
               <span className={`font-medium ${tts?.serverAvailable ? 'text-accent' : 'text-muted'}`}>
-                {tts?.serverAvailable
-                  ? `${tts.voices.filter((v) => v.provider !== 'browser').length} voix (API)`
-                  : 'Voix navigateur (Web Speech)'}
+                {tts?.serverAvailable ? 'Voix premium (API)' : 'Voix du navigateur'}
               </span>
             </li>
             <li className="flex items-center justify-between">
@@ -129,12 +127,12 @@ export default function AdminPage() {
           </ul>
         </div>
         <div className="card p-5">
-          <h2 className="text-sm font-semibold">Sécurité</h2>
+          <h2 className="text-sm font-semibold">Vos données, protégées</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>Sessions : JWT signé HS256, cookie httpOnly</li>
-            <li>Mots de passe : hachage bcrypt (coût 10)</li>
-            <li>En-têtes : X-Frame-Options, nosniff, Referrer-Policy</li>
-            <li>Imports URL : adresses privées bloquées (anti-SSRF)</li>
+            <li>Connexions chiffrées et sessions sécurisées</li>
+            <li>Mots de passe illisibles, même pour nous</li>
+            <li>Liens externes vérifiés avant tout import</li>
+            <li>Documents privés par défaut</li>
           </ul>
         </div>
       </div>
@@ -197,7 +195,7 @@ export default function AdminPage() {
         </table>
       </div>
 
-      <h2 className="mt-10 px-1 text-lg font-semibold">Journal d’audit</h2>
+      <h2 className="mt-10 px-1 text-lg font-semibold">Activité récente</h2>
       <div className="card mt-4 overflow-hidden">
         <ul className="max-h-96 divide-y divide-line/60 overflow-y-auto text-sm">
           {logs.map((l) => (

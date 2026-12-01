@@ -184,9 +184,9 @@ export default function BookPage() {
                     ))}
                   </select>
                 </div>
-                <div className="flex min-w-56 items-center gap-3">
+                <div className="flex w-full items-center gap-3 sm:w-auto sm:min-w-56">
                   <label className="text-xs font-medium text-muted">Voix</label>
-                  <select className="field w-56 py-1.5" value={player.voice} onChange={(e) => player.setVoice(e.target.value)}>
+                  <select className="field w-full sm:w-56 py-1.5" value={player.voice} onChange={(e) => player.setVoice(e.target.value)}>
                     {(player.ttsStatus?.serverAvailable
                       ? player.ttsStatus.voices
                       : [{ id: 'browser:auto', label: 'Voix du navigateur' }]

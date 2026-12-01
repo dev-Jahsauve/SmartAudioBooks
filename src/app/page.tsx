@@ -24,8 +24,8 @@ const features = [
     body: 'Application installable (PWA) : vos livres vous accompagnent, même sans connexion.'
   },
   {
-    title: 'Supervision',
-    body: 'Journal d’audit, statistiques et gestion des comptes depuis une console d’administration dédiée.'
+    title: 'Espace d’administration',
+    body: 'Statistiques, comptes et suivi de l’activité — dans un espace simple, clair et sécurisé.'
   }
 ];
 
@@ -74,8 +74,8 @@ export default function LandingPage() {
 
         <section className="border-y border-line/60 bg-surface/60">
           <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div key={f.title} className="card p-6">
+            {features.map((f, i) => (
+              <div key={f.title} className="card lift p-6 motion-safe:animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
                 <div className="mb-3 flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                   <h3 className="font-semibold">{f.title}</h3>

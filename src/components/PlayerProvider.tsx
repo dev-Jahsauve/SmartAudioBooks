@@ -44,6 +44,7 @@ interface PlayerApi extends PlayerState {
   pause(): void;
   toggle(): void;
   seek(delta: number): void;
+  seekTo(position: number): void;
   goToChapter(index: number): void;
   setSpeed(speed: number): void;
   setVoice(voice: string): void;
@@ -350,18 +351,18 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     else play();
   }, [playing, play, pause]);
 
-  const seek = useCallback(
-    (delta: number) => {
+  const seekTo = useCallback(
+    (target: number) => {
+      const newPos = Math.max(0, target);
       if (modeRef.current === 'audio' && audioRef.current) {
-        audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime + delta);
-        setPosition(audioRef.current.currentTime);
+        audioRef.current.currentTime = newPos;
+        setPosition(newPos);
         saveProgress(true);
       } else {
         const wasPlaying = playingRef.current;
         try {
           window.speechSynthesis.cancel();
         } catch {}
-        const newPos = Math.max(0, position + delta);
         setPosition(newPos);
         charIndexRef.current = Math.round(newPos * CHARS_PER_SEC_BASE * speedRef.current);
         if (wasPlaying) setTimeout(() => speakFromRef.current?.(charIndexRef.current), 150);
@@ -370,6 +371,8 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     },
     [position, saveProgress]
   );
+
+  const seek = useCallback((delta: number) => seekTo(position + delta), [seekTo, position]);
 
   const goToChapter = useCallback(
     (index: number) => {
@@ -495,6 +498,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       pause,
       toggle,
       seek,
+      seekTo,
       goToChapter,
       setSpeed: changeSpeed,
       setVoice: changeVoice,
@@ -503,7 +507,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       book, chapterIndex, playing, mode, position, duration, speed, voice, sleepRemaining,
-      loading, error, ttsStatus, open, play, pause, toggle, seek, goToChapter,
+      loading, error, ttsStatus, open, play, pause, toggle, seek, seekTo, goToChapter,
       changeSpeed, changeVoice, setSleep, close
     ]
   );
