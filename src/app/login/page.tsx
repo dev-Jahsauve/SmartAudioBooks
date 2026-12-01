@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AuthForm from './AuthForm';
 import { getSessionUser } from '@/lib/api-auth';
 import { Logo } from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,14 +12,17 @@ export default async function LoginPage() {
   if (user) redirect('/library');
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-5 py-12">
+    <div className="relative flex min-h-screen items-center justify-center px-5 py-12">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
           <Link href="/">
             <Logo />
           </Link>
         </div>
-        <div className="card p-8">
+        <div className="card p-6 sm:p-8">
           <h1 className="text-xl font-bold tracking-tight">Content de vous revoir</h1>
           <p className="mt-1 text-sm text-muted">Connectez-vous pour retrouver votre bibliothèque.</p>
           <div className="mt-6">

@@ -51,7 +51,7 @@ export default function AdminPage() {
       fetch('/api/auth/me').then((r) => r.json()).catch(() => ({ user: null }))
     ]);
     if (s?.stats) setStats(s.stats);
-    else setError('Accès administrateur requis');
+    else setError('Section réservée');
     setUsers(u.users || []);
     setLogs(l.logs || []);
     setTts(t);
@@ -92,7 +92,7 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className="text-2xl font-bold tracking-tight">Administration</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Tableau de bord</h1>
       <p className="mt-1 text-sm text-muted">Vue d’ensemble de votre plateforme : comptes, catalogue et activité récente.</p>
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

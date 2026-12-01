@@ -18,7 +18,7 @@ const navItems = [
   { href: '/library', label: 'Bibliothèque', icon: 'M4 6a2 2 0 0 1 2-2h2v16H6a2 2 0 0 1-2-2V6Zm6-2h4v16h-4V4Zm8 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2V4h2Z' },
   { href: '/ongoing', label: 'En cours', icon: 'M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' },
   { href: '/discover', label: 'Découvrir', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 6-2.5 6.5L7 17l2.5-6.5L16 8Z' },
-  { href: '/admin', label: 'Administration', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2-1.2L14.5 3h-5l-.4 2.6a7.6 7.6 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2 1.2l.4 2.6h5l.4-2.6a7.6 7.6 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z' }
+  { href: '/admin', label: 'Tableau de bord', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2-1.2L14.5 3h-5l-.4 2.6a7.6 7.6 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2 1.2l.4 2.6h5l.4-2.6a7.6 7.6 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z' }
 ];
 
 export default function AppShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
@@ -119,7 +119,7 @@ export default function AppShell({ user, children }: { user: ShellUser; children
           <div className="flex items-center gap-2">
             {user.role === 'admin' && (
               <Link href="/admin" className="hidden text-xs font-medium text-muted hover:text-ink sm:block">
-                Espace admin
+                Tableau de bord
               </Link>
             )}
             <ThemeToggle />
